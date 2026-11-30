@@ -12,7 +12,7 @@ Do not claim the upload-to-result flow works until actual extraction succeeds.
 Call the executable with subprocess arguments and a timeout, using temporary
 folders. Check its CSV has the required AU columns and success field.
 Reuse summarize_visual() from src/dataset.py and the trusted existing artifact
-models/baseline/logistic_regression.joblib. Use its saved feature order,
+models/gradient_boosting/gradient_boosting.joblib. Use its saved feature order,
 preprocessing, and threshold. Do not train or tune anything from the frontend.
 
 Use a spinner, simple result cards, and session state. Clear stale predictions

@@ -1,0 +1,130 @@
+{
+  "metrics": {
+    "n": 184,
+    "positive_count": 39,
+    "threshold": 0.4261320515198112,
+    "accuracy": 0.717391304347826,
+    "precision": 0.38596491228070173,
+    "recall": 0.5641025641025641,
+    "specificity": 0.7586206896551724,
+    "f1": 0.4583333333333333,
+    "balanced_accuracy": 0.6613616268788682,
+    "average_precision": 0.44970568164262936,
+    "roc_auc": 0.6775419982316533,
+    "confusion_matrix": [
+      [
+        110,
+        35
+      ],
+      [
+        17,
+        22
+      ]
+    ]
+  },
+  "subgroups": [
+    {
+      "group_by": "subset",
+      "group": "HDS",
+      "n": 43,
+      "positive_count": 19,
+      "threshold": 0.4261320515198112,
+      "accuracy": 0.627906976744186,
+      "precision": 0.5454545454545454,
+      "recall": 0.9473684210526315,
+      "specificity": 0.375,
+      "f1": 0.6923076923076923,
+      "balanced_accuracy": 0.6611842105263157,
+      "average_precision": 0.710368251313783,
+      "roc_auc": 0.7083333333333333,
+      "confusion_matrix": [
+        [
+          9,
+          15
+        ],
+        [
+          1,
+          18
+        ]
+      ]
+    },
+    {
+      "group_by": "subset",
+      "group": "SDS",
+      "n": 141,
+      "positive_count": 20,
+      "threshold": 0.4261320515198112,
+      "accuracy": 0.7446808510638298,
+      "precision": 0.16666666666666666,
+      "recall": 0.2,
+      "specificity": 0.8347107438016529,
+      "f1": 0.18181818181818182,
+      "balanced_accuracy": 0.5173553719008265,
+      "average_precision": 0.15898253790613343,
+      "roc_auc": 0.5245867768595041,
+      "confusion_matrix": [
+        [
+          101,
+          20
+        ],
+        [
+          16,
+          4
+        ]
+      ]
+    },
+    {
+      "group_by": "gender",
+      "group": "f",
+      "n": 105,
+      "positive_count": 26,
+      "threshold": 0.4261320515198112,
+      "accuracy": 0.6761904761904762,
+      "precision": 0.39473684210526316,
+      "recall": 0.5769230769230769,
+      "specificity": 0.7088607594936709,
+      "f1": 0.46875,
+      "balanced_accuracy": 0.6428919182083739,
+      "average_precision": 0.5073818450329138,
+      "roc_auc": 0.63412852969815,
+      "confusion_matrix": [
+        [
+          56,
+          23
+        ],
+        [
+          11,
+          15
+        ]
+      ]
+    },
+    {
+      "group_by": "gender",
+      "group": "m",
+      "n": 79,
+      "positive_count": 13,
+      "threshold": 0.4261320515198112,
+      "accuracy": 0.7721518987341772,
+      "precision": 0.3684210526315789,
+      "recall": 0.5384615384615384,
+      "specificity": 0.8181818181818182,
+      "f1": 0.4375,
+      "balanced_accuracy": 0.6783216783216783,
+      "average_precision": 0.3670631336032112,
+      "roc_auc": 0.7575757575757576,
+      "confusion_matrix": [
+        [
+          54,
+          12
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    }
+  ],
+  "evaluation_split": "validation",
+  "selection_note": "Exploratory model selection reused an already-inspected test set; this is not a fresh independent test estimate.",
+  "confusion_matrix_order": "rows=true [0,1], columns=predicted [0,1]"
+}

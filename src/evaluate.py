@@ -62,7 +62,7 @@ def binary_metrics(labels, scores, threshold=0.5):
 
 
 def evaluate_binary(labels, scores, threshold=0.5):
-    """Evaluation CLI/custom-table API: finite scores, undefined rates as None."""
+    """Evaluation CLI API: finite scores, undefined rates as None."""
     labels, scores = validate_inputs(labels, scores)
     metrics = _metric_values(labels, scores, threshold, undefined_precision=None)
     metrics["n_participants"] = metrics.pop("n")

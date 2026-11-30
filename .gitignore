@@ -1,10 +1,28 @@
 .venv/
+.venv-research/
 data/
-models/
 __pycache__/
 *.pth
 *.pt
-.DS_Store
-.venv-research/
-results/
 *.joblib
+.DS_Store
+
+# Share only the selected model and its reproducibility metadata.
+models/*
+!models/gradient_boosting/
+models/gradient_boosting/*
+!models/gradient_boosting/gradient_boosting.joblib
+!models/gradient_boosting/metadata.json
+
+# Share aggregate results, not participant-level predictions.
+results/*
+!results/gradient_boosting/
+results/gradient_boosting/*
+!results/gradient_boosting/candidate_metrics.csv
+!results/gradient_boosting/validation_metrics.json
+!results/gradient_boosting/test_metrics.json
+
+# OpenFace builds and uploaded videos are local to each device.
+openface-local/
+uploads/
+.streamlit/secrets.toml

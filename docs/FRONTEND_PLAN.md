@@ -37,17 +37,17 @@ Build one local Streamlit page with this flow: upload a video → click Analyze 
 
    ```bash
    source .venv-research/bin/activate
-   python -m pip install streamlit
+   python -m pip install -r requirements-frontend.txt
    ```
 
-   Create `requirements-frontend.txt` containing:
+   The committed `requirements-frontend.txt` contains:
 
    ```text
    -r requirements.txt
    streamlit
    ```
 
-   The existing project dependencies already provide pandas and joblib. Use compatible versions for loading the saved scikit-learn artifact. The first version should use `models/baseline/logistic_regression.joblib`; no GRU integration is required.
+   Use Python 3.12 and the pinned model dependencies in `requirements.txt`. The trained gradient-boosted model is committed at `models/gradient_boosting/gradient_boosting.joblib`; its metadata is beside it. Pulling `main` provides the model, fitted preprocessing, feature order, and threshold. No training-data download or retraining is needed for the frontend. Run `python -m unittest discover -s tests -v` to verify the model loads before building the UI.
 
 3. **Create a single `app.py` in the repository root.**
 

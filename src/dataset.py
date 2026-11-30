@@ -86,6 +86,37 @@ def summarize_visual(path):
     return features, quality
 
 
+def load_data(processed):
+    tables = {name: pd.read_csv(processed / f"{name}.csv") for name in ["manifest", "splits", "features"]}
+    for name, table in tables.items():
+        if table.participant_key.isna().any() or not table.participant_key.is_unique:
+            raise ValueError(f"{name} must contain unique, nonmissing participant keys.")
+        if set(table.participant_key) != set(tables["manifest"].participant_key):
+            raise ValueError(f"{name} does not cover the manifest exactly. Review exclusions before training.")
+    if set(tables["features"].columns) != {"participant_key", *FEATURE_COLUMNS}:
+        raise ValueError("Feature table must contain exactly the 68 AU features and participant_key.")
+    if set(tables["splits"].columns) != {"participant_key", "split"}:
+        raise ValueError("Split table must contain participant_key and split only.")
+    if set(tables["splits"]["split"]) != {"train", "validation", "test"}:
+        raise ValueError("Expected train, validation, and test assignments.")
+    if not tables["manifest"].label.isin([0, 1]).all():
+        raise ValueError("Manifest labels must be 0 or 1.")
+    joined = tables["manifest"][["participant_key", "label", "subset", "gender"]].merge(
+        tables["splits"], on="participant_key", validate="one_to_one"
+    ).merge(tables["features"], on="participant_key", validate="one_to_one")
+    joined = joined.sort_values("participant_key").reset_index(drop=True)
+    train = joined.loc[joined.split == "train"].copy()
+    validation = joined.loc[joined.split == "validation"].copy()
+    for name, group in [("train", train), ("validation", validation)]:
+        if set(group.label) != {0, 1}:
+            raise ValueError(f"{name} must contain both labels.")
+        values = group[FEATURE_COLUMNS].to_numpy(dtype=float)
+        if np.isinf(values).any():
+            raise ValueError(f"Infinite features in {name}; review feature extraction.")
+    # Only these two groups reach model fitting or prediction in this script.
+    return train, validation, int((joined.split == "test").sum())
+
+
 def main():
     manifest = pd.read_csv(PROCESSED / "manifest.csv")
     if manifest["participant_key"].isna().any() or not manifest["participant_key"].is_unique:
