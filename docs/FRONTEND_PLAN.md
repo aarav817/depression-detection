@@ -16,6 +16,23 @@ Build one local Streamlit page with this flow: upload a video → click Analyze 
 
    **Checkpoint:** one real video produces a compatible CSV. [OpenFace command reference](https://github.com/TadasBaltrusaitis/OpenFace/wiki/Command-line-arguments).
 
+   **Verified on this Mac (Apple Silicon).** OpenFace 2.0.2 was built from the workspace's `openface-local` source with Homebrew OpenCV 4.14.0 and the four official CE-CLM patch files. The local CMake configuration points to the bundled classifier directory at `lib/3rdParty/OpenCV/classifiers`. [OpenFace model downloads](https://github.com/TadasBaltrusaitis/OpenFace/wiki/Model-download)
+
+   - Executable: `/Users/al/Desktop/depression_detection/openface-local/build/bin/FeatureExtraction`
+   - Working directory: `/Users/al/Desktop/depression_detection/openface-local/build/bin`
+
+   ```bash
+   cd /Users/al/Desktop/depression_detection/openface-local/build/bin
+   ./FeatureExtraction \
+     -f /Users/al/Desktop/depression_detection/openface-local/smoke-test/input.mp4 \
+     -out_dir /Users/al/Desktop/depression_detection/openface-local/smoke-test/output \
+     -aus
+   ```
+
+   The three-second H.264 clip came from the bundled `samples/2015-10-15-15-14.avi`. The resulting `input.csv` contained `success` and all 17 required AU intensity columns. The project's `summarize_visual` accepted all 90 frames and produced all 68 summary features without quality warnings.
+
+   The AVDD-TCMI paper reports OpenFace 2.0 for AU extraction. This run used OpenFace 2.0.2's default video settings. The paper does not specify the exact OpenFace patch version or command-line flags, so measurement equivalence remains unverified. [AVDD-TCMI paper](https://www.sciencedirect.com/science/article/pii/S095741742601568X)
+
 2. **Install Streamlit in the existing project environment.**
 
    ```bash
