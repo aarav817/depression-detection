@@ -24,4 +24,5 @@ Python, scikit-learn, OpenFace, pandas, joblib
 
 ## Project Demo and Presentation
 Demo Video: [Video](https://drive.google.com/file/d/1iO-s_D2muyli5KUmxbPRH1SV6CebYz7P/view?usp=sharing)
+
 Presentation: [Presentation](https://docs.google.com/presentation/d/1-irAuvHfYzUQXHteivnCj917I4S7v_5j0rfUEN7aOGI/edit)
